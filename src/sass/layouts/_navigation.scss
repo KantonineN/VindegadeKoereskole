@@ -1,0 +1,76 @@
+@use "sass:map";
+@use '../abstracts/variables' as v;
+
+.site-header {
+    .menu-toggle {
+        display: block;
+    }
+
+    @media (min-width: #{map.get(v.$breakpoints, lg)}) {
+        .menu-toggle {
+            display: none;
+        }
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        list-style: none;
+        gap: var(--spacing-md);
+    }
+
+    .page_item,
+    .menu-item {
+        list-style-type: none;
+    }
+
+    .page_item a,
+    .menu-item a {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .sub-menu a {
+        font-weight: 400;
+        letter-spacing: 0.3px;
+    }
+
+    .page_item > a,
+    .menu-item > a {
+        text-decoration: none;
+        color: v.$color__txt-inverted;
+        font-family: v.$font-heading;
+        font-size: v.$font-size-nav-link;
+        font-style: normal;
+        line-height: 1.4;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus {
+            outline: thin dotted v.$color__border-primary-variant;
+            outline-offset: 2px;
+        }
+
+        &.active,
+        &[aria-current="page"] {
+            font-weight: 700;
+        }
+    }
+
+    .sub-menu .menu-item a {
+        display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+
+            &:focus {
+                outline: thin dotted v.$color__border-primary-variant;
+                outline-offset: 2px;
+            }
+    }
+}

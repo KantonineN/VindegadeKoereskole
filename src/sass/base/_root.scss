@@ -1,0 +1,40 @@
+@use "../abstracts/mixins" as m;
+
+:root {
+    --spacing-none: 0px;
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+
+    --spacing-layout-margin: 16px;
+    --spacing-gutter-ver: 16px;
+    --spacing-gutter-hor: 24px;
+}
+
+@include m.media-up(md) {
+    :root {
+        --spacing-sm: 16px;
+        --spacing-md: 24px;
+        --spacing-lg: 40px;
+        --spacing-xl: 64px;
+
+        --spacing-layout-margin: 24px;
+        --spacing-gutter-ver: 24px;
+        --spacing-gutter-hor: 24px;
+    }
+}
+
+@include m.media-up(lg) {
+    :root {
+        --spacing-sm: 16px;
+        --spacing-md: 32px;
+        --spacing-lg: 48px;
+        --spacing-xl: 80px;
+
+        --spacing-layout-margin: 0px;
+        --spacing-gutter-ver: 32px;
+        --spacing-gutter-hor: 32px;
+    }
+}

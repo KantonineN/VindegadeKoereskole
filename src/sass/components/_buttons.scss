@@ -1,0 +1,66 @@
+@use '../abstracts/variables' as v;
+
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+    display: flex;
+	border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+	border-radius: v.$border__radius-md;
+    font-family: v.$font-base;
+    font-size: v.$font-size-button;
+    font-weight: 600;
+	line-height: 1.3;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease-in-out;
+}
+
+.btn--primary,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+    background: v.$color__button-primary;
+    color: v.$color__txt-inverted;
+
+    &:hover {
+        background: v.$color__button-primary-hover;
+    }
+
+    &:active,
+    &:focus {
+        background: v.$color__button-primary-focus;
+    }
+}
+
+.btn--secondary {
+    background: v.$color__button-secondary;
+    color: v.$color__txt-inverted;
+
+    &:hover {
+        background: v.$color__button-secondary-hover;
+    }
+
+    &:active,
+    &:focus {
+        background: v.$color__button-secondary-focus;
+    }
+}
+
+.btn--icon {
+    height: 42px;
+    aspect-ratio: 1/1;
+    border: none;
+    border-radius: v.$border__radius-none;
+
+    &:hover {
+        background: rgba(v.$color__surface__bg-dim, 0.1);
+    }
+
+    &:active,
+    &:focus {
+        background: rgba(v.$color__surface__bg-dim, 0.2);
+    }
+}

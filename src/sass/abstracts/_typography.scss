@@ -1,0 +1,48 @@
+@use "variables" as v;
+
+h1, h2, h3, h4 {
+    word-wrap: break-word;
+    color: v.$color__txt-hl;
+    font-family: v.$font-heading;
+    margin-bottom: 0;
+}
+
+h1 {
+    font-size: v.$font-size-h1;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: v.$font-size-h2;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: clamp(3rem, 0.652vw + 2.791rem, 3.6rem);
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: v.$font-size-h4;
+    line-height: 1.4;
+    letter-spacing: 0;
+    font-weight: 600;
+}
+
+p, a, span, strong, ol li, ul li {
+    color: v.$color__txt-body;
+    font-family: v.$font-base;
+    font-size: v.$font-size-base;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+p, a, span, ol li, ul li {
+    font-weight: 400;
+}

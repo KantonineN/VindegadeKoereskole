@@ -1,0 +1,33 @@
+{
+    "name": "Vindegade_Køreskole_Theme",
+    "version": "1.0.0",
+    "description": "Eksamensprojekt udviklet for Vindegade Køreskole af Nikka Grønquist.",
+    "author": "Nikka Grønquist",
+    "license": "GPL-3.0-or-later",
+    "devDependencies": {
+        "@wordpress/scripts": "^19.2.2",
+        "dir-archiver": "^1.1.1",
+        "rtlcss": "^3.5.0",
+        "sass": "^1.97.1"
+    },
+    "rtlcssConfig": {
+        "options": {
+            "autoRename": false,
+            "autoRenameStrict": false,
+            "blacklist": {},
+            "clean": true,
+            "greedy": false,
+            "processUrls": false,
+            "stringMap": []
+        },
+        "plugins": [],
+        "map": false
+    },
+    "scripts": {
+        "watch": "sass --watch src/sass:dist/css --style=expanded --source-map",
+        "build:css": "sass src/sass:dist/css --style=expanded --source-map",
+        "compile:rtl": "rtlcss dist/css/style.css dist/css/style-rtl.css",
+        "lint:scss": "wp-scripts lint-style 'src/sass/**/*.scss'",
+        "lint:js": "wp-scripts lint-js 'js/*.js'"
+    }
+}

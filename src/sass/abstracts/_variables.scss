@@ -1,0 +1,103 @@
+@use "sass:color";
+
+// Colors
+$brand-primary: #0074d9;
+$brand-secondary: #eb6d00;
+$brand-accent: #32a946;
+
+
+$color__surface__bg: #fbfbfb;
+$color__surface__bg-dim: color.adjust($brand-primary, $lightness: 20%);
+
+$color__surface-white: #fff;
+$color__surface-screenreader: #d3d4d6;
+$color__surface-brand-primary: $brand-primary;
+$color__surface-brand-secondary: $brand-secondary;
+$color__surface-brand-accent: $brand-accent;
+
+$color__button-primary: $brand-secondary;
+$color__button-primary-hover: color.adjust($brand-primary, $lightness: -10%);
+$color__button-primary-focus: color.adjust($brand-primary, $lightness: -20%);
+$color__button-secondary: $brand-primary;
+$color__button-secondary-hover: color.adjust($brand-primary, $lightness: -10%);
+$color__button-secondary-focus: color.adjust($brand-primary, $lightness: -20%);
+
+$color__border-primary: $brand-primary;
+$color__border-primary-variant: color.adjust($brand-primary, $lightness: 20%);
+$color__border-accent: $brand-accent;
+$color__border-error: #dc3545;
+
+$color__txt-hl: $brand-primary;
+$color__txt-body: #222831;
+$color__txt-body-dim: color.adjust(#222831, $lightness: 40%);
+$color__txt-primary: $brand-primary;
+$color__txt-secondary: $brand-secondary;
+$color__txt-accent: $brand-accent;
+$color__txt-error: #dc3545;
+$color__txt-inverted: #fff;
+
+$color__link: $brand-primary;
+$color__link-hover: $brand-secondary;
+$color__link-visited: color.adjust($brand-primary, $lightness: 20%);
+
+$color__icon-primary: $brand-primary;
+$color__icon-secondary: $brand-secondary;
+$color__icon-accent: $brand-accent;
+$color__icon-inverted: #fff;
+$color__icon-dim: #222831;
+$color__icon-error: #dc3545;
+$color__icon-success: #28a745;
+
+$color__hr: $brand-primary;
+$color__hr-variant: color.adjust($brand-primary, $lightness: 20%);
+
+$color__shadow: rgba(#000, 0.3);
+
+// Fonts
+$font-base: "Roboto", sans-serif;
+$font-heading: "Poppins", $font-base;
+
+$font-size-base: clamp(1.4rem, 0.217vw + 1.33rem, 1.6rem);
+$font-size-h1: clamp(3rem, 2.7273rem + 1.0909vw, 3.6rem);
+/* $font-size-h2: clamp(2.4rem, 2.1818rem + 0.7273vw, 2.8rem); */
+$font-size-h2: clamp(4.8rem, 1.304vw + 4.383rem, 6rem);
+/* $font-size-h3: clamp(2rem, 1.8182rem + 0.5455vw, 2.4rem); */
+$font-size-h3: clamp(3rem, 0.652vw + 2.791rem, 3.6rem);
+/* $font-size-h4: clamp(1.6rem, 1.4545rem + 0.3636vw, 1.8rem); */
+$font-size-h4: clamp(2.4rem, 0.522vw + 2.233rem, 2.88rem);
+
+$font-size-header-brand: clamp(3rem, 0.652vw + 2.791rem, 3.6rem);
+$font-size-nav-link: clamp(1.4rem, 1.2vw, 1.6rem);
+$font-size-button: clamp(1.4rem, 0.217vw + 1.33rem, 1.6rem);
+
+// Borders
+$border__width-none: 0;
+$border__width-sm: 1px;
+$border__width-md: 2px;
+$border__width-lg: 4px;
+
+$border__radius-none: 0;
+$border__radius-sm: 4px;
+$border__radius-md: 8px;
+$border__radius-lg: 12px;
+$border__radius-xl: 24px;
+$border__radius-full: 9999px;
+
+// Breakpoints
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 1024px
+);
+
+// Transitions
+$trans-base: all .3s ease;
+
+// Aspect ratios
+$aspect-ratios: (
+    "1x1": 100%,
+    "4x3": calc(3 / 4 * 100%),
+    "16x9": calc(9 / 16 * 100%),
+    "21x9": calc(9 / 21 * 100%)
+) !default;
+
