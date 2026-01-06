@@ -64,3 +64,13 @@ input[type="submit"] {
         background: rgba(v.$color__surface__bg-dim, 0.2);
     }
 }
+
+/* Facebook */
+.btn--icon-facebook {
+  background: url("../assets/icons/facebook-inverted.svg") no-repeat center / 100%;
+}
+
+/* Instagram */
+.btn--icon-instagram {
+  background: url("../assets/icons/instagram-inverted.svg") no-repeat center / 100%;
+}

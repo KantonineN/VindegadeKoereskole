@@ -7,7 +7,7 @@ $brand-accent: #32a946;
 
 
 $color__surface__bg: #fbfbfb;
-$color__surface__bg-dim: color.adjust($brand-primary, $lightness: 20%);
+$color__surface__bg-dim: color.adjust($brand-primary, $lightness: 54%);
 
 $color__surface-white: #fff;
 $color__surface-screenreader: #d3d4d6;
@@ -23,7 +23,7 @@ $color__button-secondary-hover: color.adjust($brand-primary, $lightness: -10%);
 $color__button-secondary-focus: color.adjust($brand-primary, $lightness: -20%);
 
 $color__border-primary: $brand-primary;
-$color__border-primary-variant: color.adjust($brand-primary, $lightness: 20%);
+$color__border-primary-variant: color.adjust($brand-primary, $lightness: 52%);
 $color__border-accent: $brand-accent;
 $color__border-error: #dc3545;
 

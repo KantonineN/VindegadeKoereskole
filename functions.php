@@ -143,13 +143,32 @@ function vindeg_scripts() {
 
 	wp_style_add_data( 'vindeg-style', 'rtl', 'replace' );
 
-	wp_enqueue_script( 'vindeg-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
+	wp_enqueue_script( 'vindeg-navigation', get_template_directory_uri() . '/dist/js/header.js', array(), _S_VERSION, true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'vindeg_scripts' );
+
+/**
+ * Make menu items with children non-clickable
+ * and replace link with button + chevron icon
+ */
+add_filter( 'walker_nav_menu_start_el', function ( $item_output, $item, $depth, $args ) {
+	if ( ! empty($item->classes ) && in_array( 'menu-item-has-children', $item->classes, true)) {
+
+		$title = esc_html( $item->title );
+
+		$item_output =
+			'<button class="submenu-trigger" type="button" aria-expanded="false">' .
+				'<span class="submenu-trigger__text">' . $title . '</span>' .
+				'<span class="submenu-trigger__icon chevron" aria-hidden="true"></span>' .
+			'</button>';
+	}
+	return $item_output;
+}, 10, 4 );
+
 
 /**
  * Implement the Custom Header feature.

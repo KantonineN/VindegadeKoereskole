@@ -24,7 +24,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -78,7 +77,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -176,7 +174,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -292,7 +289,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -342,8 +338,6 @@ body {
   width: 100%;
   flex-direction: column;
   align-items: flex-start;
-  padding: var(--spacing-xl) 0;
-  gap: var(--spacing-lg);
   background: #fbfbfb;
   font-size: clamp(1.4rem, 0.217vw + 1.33rem, 1.6rem);
   color: #222831;
@@ -355,6 +349,11 @@ body {
   display: block;
   width: 100%;
   min-height: 100vh;
+}
+
+img {
+  width: 100%;
+  height: auto;
 }
 
 /* Components
@@ -384,7 +383,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -469,10 +467,20 @@ input[type=submit]:focus {
   border-radius: 0;
 }
 .btn--icon:hover {
-  background: rgba(64, 166.1013824885, 255, 0.1);
+  background: rgba(237.4, 246.8082949309, 255, 0.1);
 }
 .btn--icon:active, .btn--icon:focus {
-  background: rgba(64, 166.1013824885, 255, 0.2);
+  background: rgba(237.4, 246.8082949309, 255, 0.2);
+}
+
+/* Facebook */
+.btn--icon-facebook {
+  background: url("../assets/icons/facebook-inverted.svg") no-repeat center/100%;
+}
+
+/* Instagram */
+.btn--icon-instagram {
+  background: url("../assets/icons/instagram-inverted.svg") no-repeat center/100%;
 }
 
 /* Layouts
@@ -502,7 +510,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -530,6 +537,9 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 --------------------------------------------- */
 .site-header {
   display: flex;
+  width: 100%;
+  position: fixed;
+  z-index: 1000;
   background: #0074d9;
   padding: 24px var(--spacing-layout-margin);
   align-items: center;
@@ -540,29 +550,28 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   display: flex;
   width: 100%;
   max-width: 1200px;
-  padding: 0;
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-xs);
 }
-.site-header .brand {
+.site-header .site-branding {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
-  text-decoration: none;
 }
-.site-header .brand__text {
+.site-header .site-branding .site-title a {
   color: #fff;
   font-family: "Poppins", "Roboto", sans-serif;
   font-size: clamp(3rem, 0.652vw + 2.791rem, 3.6rem);
-  font-style: normal;
+  text-decoration: none;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.3px;
 }
-.site-header .brand__logo {
+.site-header .site-branding img,
+.site-header .site-branding .custom-logo {
   display: block;
-  height: 80px;
+  height: 160px;
   width: auto;
 }
 .site-header .header-right {
@@ -575,6 +584,12 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
+}
+@media (min-width: 1024px) {
+  .site-header img,
+  .site-header .custom-logo {
+    margin-bottom: -60px;
+  }
 }
 
 /*!
@@ -602,7 +617,6 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 ----------------------------------------------------------------
 # Abstracts
     - Variables
-    - Breakpoints
     - Typography
     - Transitions
     - Mixins
@@ -628,68 +642,256 @@ Underscores is distributed under the terms of the GNU GPL v2 or later.
 --------------------------------------------------------------*/
 /* Abstracts
 --------------------------------------------- */
+/* Mobile first */
 .site-header .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  padding: 0;
+}
+.site-header .menu-toggle__icon {
+  width: 48px;
+  height: 48px;
   display: block;
+  background: url("../assets/icons/hamburger.svg") no-repeat center/contain;
+  background-size: 24px 24px;
+}
+.site-header {
+  /* Off-canvas menu på små skærme
+  Navigation menu (ul) */
+}
+.site-header #primary-menu {
+  list-style: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 75vw;
+  background: #fbfbfb;
+  padding: 0 0 var(--spacing-lg) 0;
+  gap: 0;
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.3);
+  transform: translateX(100%);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 2000;
+}
+.site-header {
+  /* Åben tilstand styres af JS via .main-nav.is-open */
+}
+.site-header .main-nav.is-open #primary-menu {
+  transform: translateX(0);
+}
+.site-header #primary-menu .menu-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  padding: 4px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 0;
+  background: #0074d9;
+}
+.site-header .menu-close__icon {
+  width: 100%;
+  height: 100%;
+  background: url("../assets/icons/close.svg") no-repeat center/contain;
+}
+.site-header #primary-menu > li:not(:last-child) {
+  border-bottom: 1px solid rgb(227.2, 242.0608294931, 255);
+}
+.site-header #primary-menu a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  font-family: "Poppins", "Roboto", sans-serif;
+  color: #0074d9;
+  font-size: clamp(1.4rem, 1.2vw, 1.6rem);
+  line-height: 1.4;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+.site-header #primary-menu a:hover {
+  text-decoration: none;
+  background: rgb(237.4, 246.8082949309, 255);
+}
+.site-header #primary-menu a:focus {
+  outline: thin dotted rgb(227.2, 242.0608294931, 255);
+  outline-offset: 2px;
+}
+.site-header #primary-menu a[aria-current=page] {
+  font-weight: 700;
+}
+.site-header #primary-menu > li > a {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.site-header {
+  /* Parent item som button (ingen navigation) */
+}
+.site-header #primary-menu .submenu-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+  /* VIGTIGT: undgå font-reset */
+  font-family: inherit;
+  color: inherit;
+}
+.site-header #primary-menu .submenu-trigger:hover {
+  background: rgb(237.4, 246.8082949309, 255);
+}
+.site-header #primary-menu .submenu-trigger:focus {
+  outline: thin dotted rgb(227.2, 242.0608294931, 255);
+  outline-offset: 2px;
+}
+.site-header #primary-menu .submenu-trigger__text {
+  color: #0074d9;
+  font-family: "Poppins", "Roboto", sans-serif;
+  font-size: clamp(1.4rem, 1.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+.site-header {
+  /* Chevron span */
+}
+.site-header .chevron {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  background: url("../assets/icons/chevron-down.svg") no-repeat center/contain;
+  transition: all 0.3s ease;
+  transform: rotate(0deg);
+}
+.site-header {
+  /* Submenu mobil: fold ud */
+}
+.site-header .menu-item-has-children > .sub-menu {
+  margin-left: var(--spacing-md);
+  list-style: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.site-header .menu-item-has-children > .sub-menu a {
+  color: #222831;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  padding: 12px 32px;
+  display: block;
+}
+.site-header {
+  /* Åben submenu på mobil via li.is-open (JS) */
+}
+.site-header .menu-item-has-children.is-open > .sub-menu {
+  max-height: 100vh;
+}
+.site-header .menu-item-has-children.is-open > .submenu-trigger .chevron {
+  transform: rotate(180deg);
+}
+.site-header {
+  /* --- Desktop (lg) --- */
 }
 @media (min-width: 1024px) {
   .site-header .menu-toggle {
     display: none;
   }
-}
-.site-header .nav-menu {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  list-style: none;
-  gap: var(--spacing-md);
-}
-.site-header .page_item,
-.site-header .menu-item {
-  list-style-type: none;
-}
-.site-header .page_item a,
-.site-header .menu-item a {
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-.site-header .sub-menu a {
-  font-weight: 400;
-  letter-spacing: 0.3px;
-}
-.site-header .page_item > a,
-.site-header .menu-item > a {
-  text-decoration: none;
-  color: #fff;
-  font-family: "Poppins", "Roboto", sans-serif;
-  font-size: clamp(1.4rem, 1.2vw, 1.6rem);
-  font-style: normal;
-  line-height: 1.4;
-}
-.site-header .page_item > a:hover,
-.site-header .menu-item > a:hover {
-  text-decoration: underline;
-}
-.site-header .page_item > a:focus,
-.site-header .menu-item > a:focus {
-  outline: thin dotted rgb(64, 166.1013824885, 255);
-  outline-offset: 2px;
-}
-.site-header .page_item > a.active, .site-header .page_item > a[aria-current=page],
-.site-header .menu-item > a.active,
-.site-header .menu-item > a[aria-current=page] {
-  font-weight: 700;
-}
-.site-header .sub-menu .menu-item a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.site-header .sub-menu .menu-item a:focus {
-  outline: thin dotted rgb(64, 166.1013824885, 255);
-  outline-offset: 2px;
+  .site-header #primary-menu .menu-close {
+    display: none;
+  }
+  .site-header #primary-menu {
+    position: static;
+    height: auto;
+    width: auto;
+    padding: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-md);
+    overflow: visible;
+    background: none;
+  }
+  .site-header #primary-menu li:not(:last-child) {
+    border-bottom: none;
+  }
+  .site-header #primary-menu > .menu-item > a {
+    padding: 0;
+    color: #fff;
+  }
+  .site-header #primary-menu > .menu-item > a:hover {
+    text-decoration: underline;
+    background: none;
+  }
+  .site-header {
+    /* Parent item som button (ingen navigation) */
+  }
+  .site-header #primary-menu .submenu-trigger {
+    padding: 0;
+  }
+  .site-header #primary-menu .submenu-trigger:hover {
+    background: none;
+    text-decoration: underline;
+    text-decoration-color: #fff;
+  }
+  .site-header #primary-menu .submenu-trigger__text {
+    color: #fff;
+  }
+  .site-header .chevron {
+    background: url("../assets/icons/chevron-down-inverted.svg") no-repeat center/contain;
+  }
+  .site-header {
+    /* Dropdown submenu desktop */
+  }
+  .site-header .menu-item-has-children {
+    position: relative;
+  }
+  .site-header .menu-item-has-children > .sub-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    margin-left: 0;
+    background: #fbfbfb;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.3);
+    min-width: 220px;
+    max-height: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: all 0.3s ease;
+  }
+  .site-header .menu-item-has-children:hover > .sub-menu,
+  .site-header .menu-item-has-children:focus-within > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .site-header {
+    /* Drej chevron ved hover/focus på desktop */
+  }
+  .site-header .menu-item-has-children:hover > .submenu-trigger .chevron,
+  .site-header .menu-item-has-children:focus-within > .submenu-trigger .chevron {
+    transform: rotate(180deg);
+  }
+  .site-header #primary-menu .sub-menu a {
+    padding: 8px 16px;
+    color: #222831;
+  }
+  .site-header #primary-menu .sub-menu a:hover {
+    background: rgb(237.4, 246.8082949309, 255);
+    text-decoration: none;
+  }
 }
 
 /*# sourceMappingURL=style.css.map */
